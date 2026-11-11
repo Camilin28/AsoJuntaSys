@@ -34,7 +34,7 @@ try {
         PDO::ATTR_EMULATE_PREPARES   => false,
     ]);
 } catch (PDOException $e) {
-    // El detalle real queda en los logs del servidor (Railway), nunca visible al usuario.
+    
     error_log('db.php PDO connection error: ' . $e->getMessage());
     die("❌ No se pudo conectar a la base de datos.");
 }

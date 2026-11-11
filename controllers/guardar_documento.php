@@ -5,9 +5,7 @@ require('../config/db.php');
 
 requireLogin();
 
-// Si el archivo excede post_max_size, PHP descarta todo el POST antes de
-// que este script se ejecute — detectamos ese caso para dar un mensaje
-// claro en vez de un error confuso.
+
 if ($_SERVER["REQUEST_METHOD"] === "POST" && empty($_POST) && empty($_FILES)) {
     $_SESSION['error_documento'] = "El archivo es demasiado grande. El tamaño máximo permitido es 10 MB.";
     header("Location: ../views/documentos.php");
